@@ -1,0 +1,193 @@
+[
+    {
+      "testCaseKey": "TC-AUTH-101",
+      "name": "Verify user login with valid credentials",
+      "projectKey": "FOTO",
+      "priority": "High",
+      "status": "Approved",
+      "folder": "/Regression/Authentication/",
+      "labels": ["smoke_test", "auth", "web", "mobile"],
+      "linkedJiraTickets": ["JIRA-401"],
+      "testScript": {
+        "type": "step-by-step",
+        "steps": [
+          {
+            "index": 1,
+            "description": "Navigate to login page.",
+            "expectedResult": "Login page loads."
+          },
+          {
+            "index": 2,
+            "description": "Enter valid username and password.",
+            "expectedResult": "User is able to enter credentials."
+          },
+          {
+            "index": 3,
+            "description": "Click 'Login' button.",
+            "expectedResult": "User is successfully authenticated and redirected to the Home dashboard."
+          }
+        ]
+      }
+    },
+    {
+      "testCaseKey": "TC-DM-100",
+      "name": "Verify user can send and receive a DM",
+      "projectKey": "FOTO",
+      "priority": "High",
+      "status": "Approved",
+      "folder": "/Regression/Direct Messaging/",
+      "labels": ["dm", "v2.1", "mobile"],
+      "linkedJiraTickets": ["JIRA-450"],
+      "testScript": {
+        "type": "step-by-step",
+        "steps": [
+          {
+            "index": 1,
+            "description": "User A sends 'Hello' to User B.",
+            "expectedResult": "User B receives 'Hello' from User A."
+          }
+        ]
+      }
+    },
+    {
+      "testCaseKey": "TC-DM-101",
+      "name": "Verify DM message send/receive order (race condition)",
+      "projectKey": "FOTO",
+      "priority": "High",
+      "status": "Approved",
+      "folder": "/Regression/Direct Messaging/",
+      "labels": ["dm", "v2.1", "ios", "bug_repro"],
+      "linkedJiraTickets": ["JIRA-456"],
+      "testScript": {
+        "type": "step-by-step",
+        "steps": [
+          {
+            "index": 1,
+            "description": "User A (iOS) and User B (iOS) open a chat.",
+            "expectedResult": "Chat window is open."
+          },
+          {
+            "index": 2,
+            "description": "User A sends 'Message 1'. User B sends 'Message 2' immediately after. User A sends 'Message 3'.",
+            "expectedResult": "Chat log for both users shows messages in the correct order: 'Message 1', 'Message 2', 'Message 3'."
+          }
+        ]
+      }
+    },
+    {
+      "testCaseKey": "TC-UPLOAD-200",
+      "name": "Verify photo upload (JPG) on Android",
+      "projectKey": "FOTO",
+      "priority": "High",
+      "status": "Approved",
+      "folder": "/Regression/Upload/",
+      "labels": ["upload", "smoke_test", "android"],
+      "linkedJiraTickets": [],
+      "testScript": {
+        "type": "step-by-step",
+        "steps": [
+          {
+            "index": 1,
+            "description": "Log in on an Android device.",
+            "expectedResult": "User is logged in."
+          },
+          {
+            "index": 2,
+            "description": "Tap 'New Post', select a JPG image, and tap 'Post'.",
+            "expectedResult": "Image uploads successfully and post appears on the user's feed."
+          }
+        ]
+      }
+    },
+    {
+      "testCaseKey": "TC-UPLOAD-205",
+      "name": "Verify photo upload (PNG) on Android v1.1.x",
+      "projectKey": "FOTO",
+      "priority": "High",
+      "status": "Approved",
+      "folder": "/Regression/Upload/",
+      "labels": ["upload", "v1.1", "android", "bug_repro"],
+      "linkedJiraTickets": ["JIRA-123"],
+      "testScript": {
+        "type": "step-by-step",
+        "steps": [
+          {
+            "index": 1,
+            "description": "Log in on an Android device running app v1.1.2.",
+            "expectedResult": "User is logged in."
+          },
+          {
+            "index": 2,
+            "description": "Tap 'New Post', select a PNG image from the gallery, and tap 'Post'.",
+            "expectedResult": "Image uploads successfully. App does not crash."
+          }
+        ]
+      }
+    },
+    {
+      "testCaseKey": "TC-UPLOAD-301",
+      "name": "Verify video upload (MP4) on iOS",
+      "projectKey": "FOTO",
+      "priority": "Medium",
+      "status": "Approved",
+      "folder": "/Regression/Upload/",
+      "labels": ["upload", "video", "ios"],
+      "linkedJiraTickets": ["JIRA-288"],
+      "testScript": {
+        "type": "step-by-step",
+        "steps": [
+          {
+            "index": 1,
+            "description": "User attempts to upload a 20MB MP4 file.",
+            "expectedResult": "Upload completes successfully without a timeout."
+          }
+        ]
+      }
+    },
+    {
+      "testCaseKey": "TC-PROFILE-100",
+      "name": "Verify user can change their profile picture",
+      "projectKey": "FOTO",
+      "priority": "Medium",
+      "status": "Approved",
+      "folder": "/Regression/Profile/",
+      "labels": ["profile"],
+      "linkedJiraTickets": ["JIRA-461"],
+      "testScript": {
+        "type": "step-by-step",
+        "steps": [
+          {
+            "index": 1,
+            "description": "Go to Profile > Edit Profile.",
+            "expectedResult": "Edit Profile page loads."
+          },
+          {
+            "index": 2,
+            "description": "Tap 'Change Photo' and select a new image.",
+            "expectedResult": "New image is uploaded and displayed as the profile picture."
+          }
+        ]
+      }
+    },
+    {
+      "testCaseKey": "TC-SEARCH-100",
+      "name": "Verify basic user search",
+      "projectKey": "FOTO",
+      "priority": "Medium",
+      "status": "In Draft",
+      "folder": "/Regression/Search/",
+      "labels": ["search"],
+      "linkedJiraTickets": ["JIRA-460"],
+      "testScript": {
+        "type": "step-by-step",
+        "steps": [
+          {
+            "index": 1,
+            "description": "In the search bar, type a known username.",
+            "expectedResult": "The correct user appears as the first result."
+          }
+        ]
+      }
+    }
+  ]
+  

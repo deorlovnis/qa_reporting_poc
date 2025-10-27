@@ -1,0 +1,75 @@
+{
+    "reportId": "agent-a-run-2025-09-30-v2",
+    "generatedAt": "2025-09-30T18:00:00Z",
+    "ticketsProcessed": 127,
+    "ticketsDiscovered": [
+      {
+        "ticketId": "ZEN-3451",
+        "status": "Closed",
+        "predictedSeverity": "Critical",
+        "predictedSeverityConfidence": 0.98,
+        "issueSummary": "User reports that DMs on iOS (v2.1) are not appearing in the correct chronological order.",
+        "resolutionSummary": "Agent confirmed this was a new bug and escalated it. Engineering created a new ticket (JIRA-456) to investigate a race condition.",
+        "suggestedComponent": "Direct Messaging / iOS Client",
+        "suggestedComponentConfidence": 0.92
+      },
+      {
+        "ticketId": "ZEN-3452",
+        "status": "Closed",
+        "predictedSeverity": "Critical",
+        "predictedSeverityConfidence": 0.99,
+        "issueSummary": "User on Android (v1.1.2) is experiencing a repeatable app crash when attempting to upload a photo.",
+        "resolutionSummary": "Agent identified this as a known 'incident' linked to an existing 'problem' (ZEN-3400). User was informed a fix is in progress.",
+        "suggestedComponent": "Photo Upload / Android Client",
+        "suggestedComponentConfidence": 0.95
+      },
+      {
+        "ticketId": "ZEN-3460",
+        "status": "Closed",
+        "predictedSeverity": "Minor",
+        "predictedSeverityConfidence": 1.0,
+        "issueSummary": "User found a spelling mistake ('Scurity' instead of 'Security') in the account settings menu.",
+        "resolutionSummary": "Agent confirmed the typo and filed a low-priority task.",
+        "suggestedComponent": "Authentication / Web UI",
+        "suggestedComponentConfidence": 0.88
+      }
+    ],
+    "trendSummary": {
+      "newlyDiscoveredTrends": [
+        {
+          "severity": "Critical",
+          "finding": "A new bug trend was identified in the v2.1 Direct Messaging feature on iOS, causing messages to arrive out of order. This appears to be a race condition.",
+          "sourceTicket": "ZEN-3451",
+          "suggestedJira": "JIRA-456"
+        },
+        {
+          "severity": "Minor",
+          "finding": "Several cosmetic and low-priority bugs were reported, primarily typos and UI alignment issues on static pages.",
+          "sourceTicket": "ZEN-3460",
+          "suggestedJira": "JIRA-457"
+        }
+      ],
+      "knownProblemIncidents": [
+        {
+          "severity": "Critical",
+          "finding": "App crash on photo upload for Android v1.1.x users.",
+          "incidentCount": 18,
+          "linkedProblemId": "ZEN-3400",
+          "linkedJiraKey": "JIRA-123",
+          "representativeTickets": [
+            "ZEN-3452",
+            "ZEN-3455",
+            "ZEN-3458"
+          ]
+        }
+      ],
+      "suggestedRecommendations": [
+        "Prioritize investigation of the new iOS DM ordering bug (JIRA-456), as it impacts a core feature of the v2.1 release.",
+        "Escalate the priority of the fix for the Android upload crash (JIRA-123), as incident reports remain high.",
+        "Perform a full regression pass on the v2.1 DM feature."
+      ],
+      "overallConclusion": "Overall product stability is stable for core legacy features, but two critical-severity regressions have been identified in new releases (v2.1) and older point-releases (v1.1.x), indicating potential gaps in release-specific regression testing."
+    }
+  }
+  
+  

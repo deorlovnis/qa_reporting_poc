@@ -1,0 +1,93 @@
+[
+    {
+      "key": "JIRA-123",
+      "type": "Bug",
+      "status": "In Progress",
+      "summary": "App crashes on photo upload for Android v1.1.x",
+      "description": "Receiving high volume of incident reports (see Problem ZEN-3400) related to a null pointer exception in the new file handling library on Android. Seems to only affect v1.1.x builds. Root cause identified, working on a patch for v1.2.",
+      "fixVersion": "v1.2.0",
+      "components": ["Photo Upload", "Android App"]
+    },
+    {
+      "key": "JIRA-456",
+      "type": "Bug",
+      "status": "In Progress",
+      "summary": "Direct Messages are arriving out of order (timestamp desync)",
+      "description": "A new bug was reported via ZEN-3451. User DMs are being processed out of order on the client side, likely due to a race condition in the new websocket service for iOS. Messages are saved correctly in the DB but rendered incorrectly. Escalated to 'Critical' as it breaks core chat functionality.",
+      "fixVersion": "v2.1.1 Hotfix",
+      "components": ["Direct Messaging", "iOS App"]
+    },
+    {
+      "key": "JIRA-457",
+      "type": "Bug",
+      "status": "Done",
+      "summary": "Typo on password reset page",
+      "description": "Internal QA found a cosmetic typo on the password reset confirmation screen. It says 'Your password has been rest' instead of 'reset'. Low priority, easy fix. Fixed and merged into v2.1.1.",
+      "fixVersion": "v2.1.1",
+      "components": ["Authentication", "Web"]
+    },
+    {
+      "key": "JIRA-288",
+      "type": "Bug",
+      "status": "Done",
+      "summary": "Video uploads are failing (timeout)",
+      "description": "Users are reporting that video files larger than 10MB are failing to upload. This is due to an incorrect server timeout setting. Resolved by increasing timeout to 60s.",
+      "fixVersion": "v1.1.0",
+      "components": ["Video Upload"]
+    },
+    {
+      "key": "JIRA-401",
+      "type": "Bug",
+      "status": "Done",
+      "summary": "Login button is misaligned on web",
+      "description": "The main login button is 5px too far to the left, breaking the new UI. This is a CSS alignment issue. Resolved.",
+      "fixVersion": "v2.1.0",
+      "components": ["Authentication", "Web"]
+    },
+    {
+      "key": "JIRA-450",
+      "type": "Story",
+      "status": "Done",
+      "summary": "As a user, I can see 'read receipts' in DMs",
+      "description": "Implement the backend and UI for 'seen' status on messages in the Direct Messaging feature. Deployed as part of the v2.1 release.",
+      "fixVersion": "v2.1.0",
+      "components": ["Direct Messaging"]
+    },
+    {
+      "key": "JIRA-460",
+      "type": "Task",
+      "status": "Backlog",
+      "summary": "Investigate new search algorithm",
+      "description": "Research new search providers to improve profile and tag search relevance. This is a research task, no code to be written.",
+      "fixVersion": "v2.2.0",
+      "components": ["Search"]
+    },
+    {
+      "key": "JIRA-461",
+      "type": "Bug",
+      "status": "Backlog",
+      "summary": "Profile picture is blurry on high-res screens",
+      "description": "The profile picture component is requesting a 100x100 image instead of the 500x500 one, causing it to look pixelated on 4K monitors.",
+      "fixVersion": "v2.2.0",
+      "components": ["Profile"]
+    },
+    {
+      "key": "JIRA-119",
+      "type": "Bug",
+      "status": "Done",
+      "summary": "Another typo, on the home page",
+      "description": "Welcome message says 'Welocme' instead of 'Welcome'. Fixed.",
+      "fixVersion": "v1.0.5",
+      "components": ["Web"]
+    },
+    {
+      "key": "JIRA-310",
+      "type": "Bug",
+      "status": "In Progress",
+      "summary": "User receives 'crash' error on photo upload (iOS)",
+      "description": "This is different from JIRA-123. This is an iOS-only bug where the app crashes if the user tries to upload a HEIC format image. The Android one is a library issue. This one is a file format conversion problem.",
+      "fixVersion": "v2.2.0",
+      "components": ["Photo Upload", "iOS App"]
+    }
+  ]
+  

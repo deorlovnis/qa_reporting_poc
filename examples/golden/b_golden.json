@@ -1,0 +1,101 @@
+{
+    "reportMetadata": {
+      "reportId": "gs-b1-001",
+      "generatedAt": "2025-10-01T10:05:00Z",
+      "source": "Human QA Lead (Golden Set)",
+      "timeframe": {
+        "start": "2025-09-01T00:00:00Z",
+        "end": "2025-09-30T23:59:59Z"
+      }
+    },
+    "dashboardData": {
+      "totalDefects": 3,
+      "defectsByStatus": {
+        "inProgress": 2,
+        "closed": 1
+      },
+      "defectsBySeverity": {
+        "critical": 2,
+        "minor": 1
+      },
+      "testExecutionSummary": {
+        "totalTests": 3,
+        "failed": 3,
+        "passed": 0,
+        "blocked": 0
+      }
+    },
+    "findings": [
+      {
+        "trend": {
+          "severity": "Critical",
+          "finding": "A new critical bug trend was identified in the v2.1 Direct Messaging feature. Users report messages appearing out of order, suggesting a race condition. This appears to be a new issue introduced in the latest release.",
+          "incidentCount": 1,
+          "sourceTicketId": "ZEN-3451",
+          "suggestedComponent": "Direct Messaging / iOS Client"
+        },
+        "mappedJiraTicket": {
+          "jiraId": "JIRA-456",
+          "status": "In Progress",
+          "priority": "Highest",
+          "summary": "DM v2.1: Messages are appearing out of order (race condition)",
+          "component": "iOS Client",
+          "version": "v2.1"
+        },
+        "failedTest": {
+          "testCaseId": "TC-DM-101",
+          "summary": "Verify DM v2.1 messages maintain correct chronological order under high load",
+          "status": "FAILED",
+          "remarks": "Test failed. Messages 4 and 5 were inverted. Confirmed race condition."
+        }
+      },
+      {
+        "trend": {
+          "severity": "Critical",
+          "finding": "High volume of critical incidents (18) related to the known app crash on photo upload for Android v1.1.x users. This is linked to an existing problem and unresolved bug.",
+          "incidentCount": 18,
+          "sourceTicketId": "ZEN-3452",
+          "linkedProblemId": "ZEN-3400",
+          "suggestedComponent": "Media Upload Service / Android Client"
+        },
+        "mappedJiraTicket": {
+          "jiraId": "JIRA-123",
+          "status": "In Progress",
+          "priority": "High",
+          "summary": "App crashes on photo upload for Android v1.1.x",
+          "component": "Android Client",
+          "version": "v1.1"
+        },
+        "failedTest": {
+          "testCaseId": "TC-UPLOAD-205",
+          "summary": "Verify photo upload from Android v1.1.x devices",
+          "status": "FAILED",
+          "remarks": "Test failed. App crashed with 'Fatal Error: Out of Memory' on upload attempt."
+        }
+      },
+      {
+        "trend": {
+          "severity": "Minor",
+          "finding": "A minor, resolved typo ('Lgoin') on the login button was reported. This is now closed.",
+          "incidentCount": 1,
+          "sourceTicketId": "ZEN-3453",
+          "suggestedComponent": "Authentication / Web Client"
+        },
+        "mappedJiraTicket": {
+          "jiraId": "JIRA-457",
+          "status": "Closed",
+          "priority": "Low",
+          "summary": "Typo on login button ('Lgoin')",
+          "component": "Web Client",
+          "version": "v2.1"
+        },
+        "failedTest": {
+          "testCaseId": "TC-AUTH-101",
+          "summary": "Verify user can log in with correct credentials",
+          "status": "FAILED",
+          "remarks": "Test failed. Login service returns 500 error. Regression caused by JIRA-457 fix."
+        }
+      }
+    ]
+  }
+  

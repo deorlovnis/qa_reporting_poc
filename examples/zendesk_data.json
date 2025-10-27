@@ -1,0 +1,128 @@
+[
+    {
+      "id": "ZEN-3451",
+      "type": "problem",
+      "created_at": "2025-09-15T10:15:00Z",
+      "updated_at": "2025-09-22T14:30:12Z",
+      "status": "solved",
+      "priority": "high",
+      "subject": "DM messages are arriving out of order",
+      "description": "My friend and I are talking but my messages are showing up before his, even if I send them after. The timestamps are all wrong. It's making our conversations impossible to follow. I'm on iOS 19, latest app version.",
+      "requester_id": 98765,
+      "submitter_id": 98765,
+      "assignee_id": 12345,
+      "tags": [
+        "bug_report",
+        "new_bug",
+        "direct_messaging",
+        "v2_1",
+        "ios",
+        "qa_review",
+        "jira_new_456"
+      ],
+      "custom_fields": [
+        {
+          "id": 36000001,
+          "value": "v2.1.0"
+        },
+        {
+          "id": 36000002,
+          "value": "direct_messaging"
+        }
+      ],
+      "comments": [
+        {
+          "id": 7001,
+          "type": "Comment",
+          "author_id": 98765,
+          "body": "My friend and I are talking but my messages are showing up before his, even if I send them after. The timestamps are all wrong. It's making our conversations impossible to follow. I'm on iOS 19, latest app version.",
+          "public": true,
+          "created_at": "2025-09-15T10:15:00Z"
+        },
+        {
+          "id": 7002,
+          "type": "Comment",
+          "author_id": 12345,
+          "body": "Hi there,\n\nThanks for reaching out. I'm sorry to hear about the trouble with your Direct Messages. That definitely sounds frustrating.\n\nCould you please try logging out and logging back in to see if that resyncs the messages? Can you also confirm the app version you are on?\n\nThanks,\nAgent Bob",
+          "public": true,
+          "created_at": "2025-09-15T11:05:21Z"
+        },
+        {
+          "id": 7003,
+          "type": "Comment",
+          "author_id": 98765,
+          "body": "Tried logging out, no change. The version is 2.1.0 (11A). My friend is on the same version, also on iOS.",
+          "public": true,
+          "created_at": "2025-09-15T11:30:45Z"
+        },
+        {
+          "id": 7004,
+          "type": "Comment",
+          "author_id": 12345,
+          "body": "Thanks for confirming. I'm not seeing any other reports of this just yet, so I'm going to escalate this to our technical team to investigate. It sounds like a new bug related to our new messaging service deployed in v2.1.\n\nI've opened a bug report (JIRA-456) for them to track this. I'm marking this ticket as 'solved' for now, which just means it's in the hands of our engineering team. We will notify you as soon as a patch is released.\n\nThank you for finding this!",
+          "public": true,
+          "created_at": "2025-09-15T14:20:11Z"
+        }
+      ]
+    },
+    {
+      "id": "ZEN-3452",
+      "type": "incident",
+      "problem_id": "ZEN-3400",
+      "created_at": "2025-09-16T09:05:12Z",
+      "updated_at": "2025-09-16T09:15:03Z",
+      "status": "solved",
+      "priority": "high",
+      "subject": "App crashing when I try to upload photos",
+      "description": "Cannot upload any pictures. As soon as I select a photo and hit 'post', the app freezes and then crashes. I'm on a new Android phone. This is unusable!",
+      "requester_id": 98777,
+      "submitter_id": 98777,
+      "assignee_id": 12345,
+      "tags": [
+        "known_issue",
+        "bug_report",
+        "photo_upload",
+        "v1_1",
+        "android",
+        "incident",
+        "jira_123"
+      ],
+      "custom_fields": [
+        {
+          "id": 36000001,
+          "value": "v1.1.2"
+        },
+        {
+          "id": 36000002,
+          "value": "photo_upload"
+        }
+      ],
+      "comments": [
+        {
+          "id": 8001,
+          "type": "Comment",
+          "author_id": 98777,
+          "body": "Cannot upload any pictures. As soon as I select a photo and hit 'post', the app freezes and then crashes. I'm on a new Android phone. This is unusable!",
+          "public": true,
+          "created_at": "2025-09-16T09:05:12Z"
+        },
+        {
+          "id": 8002,
+          "type": "Comment",
+          "author_id": 12345,
+          "body": "Hi there,\n\nThank you for this report. This is a known issue our engineering team is actively working on (tracked internally as JIRA-123). It seems to be affecting some Android devices on app version v1.1.x.\n\nI've linked your ticket to our main 'Problem' ticket (ZEN-3400). When we deploy the fix, you will be notified automatically.\n\nWe apologize for the inconvenience and are working to get a patch out as soon as possible.",
+          "public": true,
+          "created_at": "2025-09-16T09:14:50Z"
+        },
+        {
+          "id": 8003,
+          "type": "Comment",
+          "author_id": 12345,
+          "body": "Internal Note: Linked to Problem ZEN-3400 (JIRA-123). User is on Android, v1.1.2, matches known bug profile.",
+          "public": false,
+          "created_at": "2025-09-16T09:15:03Z"
+        }
+      ]
+    }
+  ]
+  

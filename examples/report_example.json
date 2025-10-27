@@ -1,0 +1,124 @@
+{
+    "reportMetadata": {
+      "title": "Monthly QA Report",
+      "project": "FotoFlow Mobile App",
+      "reportId": "QA-2025-09",
+      "reportDate": "2025-10-01",
+      "reportPreparedBy": "QA Automation (Agents A & B)",
+      "testingPeriod": {
+        "startDate": "2025-09-01",
+        "endDate": "2025-09-30"
+      }
+    },
+    "executiveSummary": {
+      "keyFindings": [
+        {
+          "severity": "Critical",
+          "finding": "A new bug trend was identified in the v2.1 Direct Messaging feature on iOS, causing messages to arrive out of order. This was escalated and linked to JIRA-456.",
+          "sourceTickets": [
+            "ZEN-3451"
+          ]
+        },
+        {
+          "severity": "Critical",
+          "finding": "A high volume of 'incident' tickets were linked to a known 'problem' (ZEN-3400 / JIRA-123), identifying a widespread app crash on photo upload for Android v1.1.x users.",
+          "sourceTickets": [
+            "ZEN-3452"
+          ]
+        },
+        {
+          "severity": "Minor",
+          "finding": "Several cosmetic and low-priority bugs were reported and resolved, including typos and UI alignment issues."
+        }
+      ],
+      "recommendations": [
+        "Prioritize patch for JIRA-456 (DM ordering) in the upcoming v2.1.1 hotfix.",
+        "Confirm JIRA-123 (Android crash) fix is included in the next full release and conduct focused regression testing.",
+        "Increase QA test coverage for platform-specific (iOS/Android) behavior on new feature branches."
+      ],
+      "conclusion": "Overall system stability is good, but user-reported bugs are concentrated on new feature rollouts. The two major trends for September have been identified, linked to engineering, and are pending release. No new 'severe' regressions were reported in the last week of the month."
+    },
+    "dashboardData": {
+      "testExecutionSummary": {
+        "totalTests": 150,
+        "passed": 109,
+        "failed": 21,
+        "blocked": 15,
+        "notExecuted": 5
+      },
+      "defectSummary": {
+        "totalDefects": 25,
+        "byStatus": {
+          "open": 3,
+          "inProgress": 5,
+          "closed": 17
+        },
+        "bySeverity": {
+          "minor": 14,
+          "major": 7,
+          "critical": 4
+        }
+      }
+    },
+    "detailedData": {
+      "defectTracking": [
+        {
+          "defectId": "ZEN-3451",
+          "dateDetected": "2025-09-15",
+          "description": "DM messages are arriving out of order",
+          "source": "Zendesk",
+          "mappedJiraId": "JIRA-456",
+          "status": "Closed",
+          "severity": "Critical",
+          "remarks": "New 'problem' ticket. Linked to new bug JIRA-456. Awaiting patch."
+        },
+        {
+          "defectId": "ZEN-3452",
+          "dateDetected": "2025-09-16",
+          "description": "App crashing when I try to upload photos",
+          "source": "Zendesk",
+          "mappedJiraId": "JIRA-123",
+          "status": "Closed",
+          "severity": "Critical",
+          "remarks": "Known 'incident' ticket. Linked to Problem ZEN-3400."
+        },
+        {
+          "defectId": "DEF-003",
+          "dateDetected": "2025-09-18",
+          "description": "Typo on password reset page ('Rest' vs 'Reset')",
+          "source": "Internal-QA",
+          "mappedJiraId": "JIRA-457",
+          "status": "Closed",
+          "severity": "Minor",
+          "remarks": "Fixed in v2.1.1"
+        }
+      ],
+      "testExecution": [
+        {
+          "testCaseId": "TC-DM-101",
+          "date": "2025-09-17",
+          "description": "Verify DM message send/receive order on iOS 19",
+          "status": "FAILED",
+          "testedBy": "QA-Manual (A. Lee)",
+          "remarks": "Messages appear out of order. Linked to defect ZEN-3451."
+        },
+        {
+          "testCaseId": "TC-UPLOAD-205",
+          "date": "2025-09-17",
+          "description": "Verify photo upload (PNG) on Android 14",
+          "status": "FAILED",
+          "testedBy": "Automation-Suite",
+          "remarks": "Test harness reported app crash. Linked to defect ZEN-3452."
+        },
+        {
+          "testCaseId": "TC-AUTH-101",
+          "date": "2025-09-17",
+          "description": "Verify user login with valid credentials",
+          "status": "PASSED",
+          "testedBy": "Automation-Suite",
+          "remarks": "None"
+        }
+      ]
+    }
+  }
+  

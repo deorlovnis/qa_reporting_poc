@@ -1,0 +1,39 @@
+[
+    {
+      "collection": "zendesk",
+      "query": "Find the ticket about DMs out of order on v2.1",
+      "expected_doc_id": "ZEN-3451",
+      "purpose": "Test RAG Step 4 - Zendesk Contextual Recall for a new bug."
+    },
+    {
+      "collection": "zendesk",
+      "query": "Find tickets related to the photo upload crash",
+      "expected_doc_id": "ZEN-3452",
+      "purpose": "Test RAG Step 4 - Zendesk Contextual Recall for an incident."
+    },
+    {
+      "collection": "jira",
+      "query": "What is the status of the DM race condition bug?",
+      "expected_doc_id": "JIRA-456",
+      "purpose": "Test RAG Step 4 - Jira Contextual Recall."
+    },
+    {
+      "collection": "jira",
+      "query": "Find the bug for the Android photo crash",
+      "expected_doc_id": "JIRA-123",
+      "purpose": "Test RAG Step 4 - Jira Contextual Recall."
+    },
+    {
+      "collection": "zephyr",
+      "query": "Find the failed test case for DM v2.1",
+      "expected_doc_id": "TC-DM-101",
+      "purpose": "Test RAG Step 4 - Zephyr Contextual Recall."
+    },
+    {
+      "collection": "zephyr",
+      "query": "Find the login test that failed",
+      "expected_doc_id": "TC-AUTH-101",
+      "purpose": "Test RAG Step 4 - Zephyr regression test."
+    }
+  ]
+  
