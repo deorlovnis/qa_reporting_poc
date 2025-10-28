@@ -9,10 +9,8 @@ from rag.data_loader import (
     load_zendesk_data,
 )
 
-# Load environment variables from .env file
 load_dotenv()
 
-# Ensure the GOOGLE_API_KEY is set
 if os.getenv("GOOGLE_API_KEY") is None:
     raise ValueError("GOOGLE_API_KEY environment variable not set.")
 
@@ -26,7 +24,6 @@ embedding_model = GoogleGenerativeAIEmbeddings(
     request_options=None,
 )
 
-# Define the persistent directory for the Chroma database
 DB_DIR = "./db"
 
 def create_and_populate_database():
@@ -34,12 +31,10 @@ def create_and_populate_database():
     Loads data from all sources, embeds it, and stores it in a persistent Chroma database
     with separate collections for each data source.
     """
-    # Load the documents
     zendesk_docs = load_zendesk_data()
     jira_docs = load_jira_data()
     zephyr_docs = load_test_management_data()
 
-    # Create the Chroma database with a separate collection for each data source
     Chroma.from_documents(
         documents=zendesk_docs,
         embedding=embedding_model,

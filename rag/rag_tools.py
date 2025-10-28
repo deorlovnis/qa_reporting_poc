@@ -7,7 +7,6 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-# Initialize the embedding model
 embedding_model = GoogleGenerativeAIEmbeddings(
     model="models/embedding-001",
     task_type="retrieval_document",
@@ -17,7 +16,6 @@ embedding_model = GoogleGenerativeAIEmbeddings(
     request_options=None,
 )
 
-# Define the persistent directory for the Chroma database
 DB_DIR = "./db"
 
 def _create_retriever(collection_name: str, k: int = 5):
